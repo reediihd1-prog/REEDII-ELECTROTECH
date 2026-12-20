@@ -7,10 +7,7 @@ let currentLanguage = "om";
 function setLanguage(language) {
   currentLanguage = language;
   document.documentElement.lang = language;
-  if (languageToggle) {
-    languageToggle.textContent = language === "om" ? "EN" : "OR";
-    languageToggle.setAttribute("aria-label", language === "om" ? "Switch to English" : "Gara Afaan Oromoo jijjiiri");
-  }
+  if (languageToggle) languageToggle.textContent = language === "om" ? "EN" : "OR";
 }
 
 languageToggle?.addEventListener("click", () => {
@@ -18,10 +15,8 @@ languageToggle?.addEventListener("click", () => {
 });
 
 menuToggle?.addEventListener("click", () => {
-  if (!mobileNav) return;
   const isOpen = mobileNav.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
   menuToggle.textContent = isOpen ? "✕" : "☰";
 });
 
@@ -29,12 +24,8 @@ mobileNav?.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     mobileNav.classList.remove("open");
     menuToggle?.setAttribute("aria-expanded", "false");
-    if (menuToggle) {
-      menuToggle.textContent = "☰";
-      menuToggle.setAttribute("aria-label", "Open menu");
-    }
+    if (menuToggle) menuToggle.textContent = "☰";
   });
 });
 
-const yearElement = document.getElementById("year");
-if (yearElement) yearElement.textContent = new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
