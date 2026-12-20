@@ -4,13 +4,14 @@ const mobileNav = document.getElementById("mobileNav");
 
 let currentLanguage = "om";
 
+function setLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang = language;
+  if (languageToggle) languageToggle.textContent = language === "om" ? "EN" : "OR";
+}
+
 languageToggle?.addEventListener("click", () => {
-  currentLanguage = currentLanguage === "om" ? "en" : "om";
-  document.documentElement.lang = currentLanguage;
-  document.querySelectorAll("[data-om][data-en]").forEach((element) => {
-    element.innerHTML = element.dataset[currentLanguage];
-  });
-  languageToggle.textContent = currentLanguage === "om" ? "EN" : "OR";
+  setLanguage(currentLanguage === "om" ? "en" : "om");
 });
 
 menuToggle?.addEventListener("click", () => {
