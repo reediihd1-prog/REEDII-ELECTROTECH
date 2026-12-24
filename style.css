@@ -25,3 +25,17 @@ section{padding:75px 0}.section-head{text-align:center;max-width:700px;margin:0 
 .card[hidden]{display:none!important}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 @media(max-width:560px){.service-search{gap:5px;padding:7px}.service-search input{font-size:13px}.search-btn,.clear-btn{padding:10px 9px;font-size:12px}.search-icon{padding-left:3px}.card-message{width:100%}}
+
+/* Brand catalog and WhatsApp contact form */
+.brand-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.brand-tile{min-height:145px;padding:22px 16px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(145deg,#0d2038,#09192b);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:.22s;box-shadow:0 12px 28px #0002}
+.brand-tile:hover,.brand-tile:focus-visible{border-color:#42bfff;transform:translateY(-3px);box-shadow:0 14px 32px #008cff20}
+.brand-symbol{font-size:25px;color:var(--cyan);font-weight:900}.brand-tile strong{font-size:20px}.brand-tile small{color:#8dcfff;font-weight:750}.brand-tile[hidden]{display:none!important}
+.catalog-search{max-width:760px;margin:0 auto 8px;display:flex;align-items:center;gap:12px;padding:13px 17px;border:1px solid #48bfff55;border-radius:17px;background:#0b2038;color:var(--cyan);font-size:24px}
+.catalog-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--white);font:inherit;font-size:15px}.catalog-search input::placeholder{color:#91a9c1}.catalog-search button{border:0;border-radius:9px;background:#233d58;color:white;padding:8px 12px}
+.contact-side{display:grid;gap:16px}.message-form{display:grid;gap:14px;padding:26px;border:1px solid var(--line);border-radius:22px;background:#07182a99}.message-form h3{margin:0 0 5px;color:var(--blue);font-size:23px}.message-form input,.message-form textarea{width:100%;border:1px solid #31516c;border-radius:15px;background:#061321;color:var(--white);padding:17px 18px;font:inherit;outline:none}.message-form input{min-height:58px}.message-form textarea{min-height:170px;resize:vertical}.message-form input:focus,.message-form textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #35baff18}.message-form input::placeholder,.message-form textarea::placeholder{color:#91a0b1}.send-message{border:0;border-radius:15px;padding:17px;background:linear-gradient(110deg,#09c978,#13a9ff);color:#041729;font-weight:900;font-size:16px}.form-note{font-size:12px;color:var(--muted);margin:0}.map-link{display:block;color:var(--blue);font-weight:800;margin-top:8px;font-size:13px}
+.float{width:64px;height:64px;font-size:27px;background:#16d477;color:#062219;border:2px solid #79f6b8}
+@media(max-width:850px){.brand-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.brand-grid{gap:12px}.brand-tile{min-height:125px;padding:16px 10px}.brand-tile strong{font-size:18px}.message-form{padding:20px}.message-form textarea{min-height:145px}.send-message{font-size:14px}.float{width:60px;height:60px}}
+
+.brand-order{display:block;margin-top:7px;width:100%;padding:9px 10px;border-radius:10px;background:linear-gradient(110deg,#0caa78,#19c99a);color:#041b18;font-size:12px;font-weight:900;text-align:center}
