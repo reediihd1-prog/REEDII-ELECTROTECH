@@ -1,16 +1,97 @@
-let english=false;
-function toggleLang(){english=!english;document.body.classList.toggle('english',english);document.documentElement.lang=english?'en':'om';document.getElementById('langBtn').textContent=english?'OR':'EN';}
-function openPanel(id){closePanels();document.getElementById('panelBackdrop').classList.add('show');document.getElementById(id).classList.add('open')}
-function closePanels(){document.querySelectorAll('.side-panel').forEach(p=>p.classList.remove('open'));document.getElementById('panelBackdrop').classList.remove('show')}
-function toggleTheme(){document.body.classList.toggle('light-theme');localStorage.setItem('reediiTheme',document.body.classList.contains('light-theme')?'light':'dark')}
-function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function shareSite(){if(navigator.share){navigator.share({title:'Reedii ElectroTech',text:'Technology and repair services in Nageellee Manya',url:location.href}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>showToast('Website link copied.'))}else showToast('Copy the website address from your browser.')}
-function filterServices(){const q=document.getElementById('serviceSearch').value.trim().toLowerCase();let count=0;document.querySelectorAll('#services .card').forEach(card=>{const match=card.innerText.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)count++});if(q)showToast(count+' matching service(s)');}
-document.getElementById('year').textContent=new Date().getFullYear();
-document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
-if(localStorage.getItem('reediiTheme')==='light')document.body.classList.add('light-theme');
-const savedProfile=JSON.parse(localStorage.getItem('reediiProfile')||'{}');document.getElementById('profileName').value=savedProfile.name||'';document.getElementById('profileEmail').value=savedProfile.email||'';
-document.getElementById('accountForm').addEventListener('submit',e=>{e.preventDefault();const profile={name:document.getElementById('profileName').value.trim(),email:document.getElementById('profileEmail').value.trim()};localStorage.setItem('reediiProfile',JSON.stringify(profile));document.getElementById('accountStatus').textContent='Profile saved on this browser.';showToast('Profile saved.')});
-document.getElementById('messageForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('messageName').value.trim(),phone=document.getElementById('messagePhone').value.trim(),msg=document.getElementById('messageText').value.trim();const body=`Hello Reedii ElectroTech, my name is ${name}. ${phone?'My phone: '+phone+'. ':''}${msg}`;location.href='https://wa.me/251940079701?text='+encodeURIComponent(body)});
-function loadReviews(){const list=JSON.parse(localStorage.getItem('reediiReviews')||'[]');const root=document.getElementById('reviewList');list.slice().reverse().forEach(r=>{const card=document.createElement('div');card.className='review-card';const b=document.createElement('b');b.textContent=r.name;const p=document.createElement('p');p.textContent=r.text;card.append(b,p);root.append(card)})}
-document.getElementById('reviewForm').addEventListener('submit',e=>{e.preventDefault();const reviews=JSON.parse(localStorage.getItem('reediiReviews')||'[]');reviews.push({name:document.getElementById('reviewName').value.trim(),text:document.getElementById('reviewText').value.trim()});localStorage.setItem('reediiReviews',JSON.stringify(reviews));document.getElementById('reviewList').innerHTML='';loadReviews();e.target.reset();showToast('Review saved in this browser.')});loadReviews();
+// Reedii ElectroTech starter website.
+// 1) Create a Firebase project at https://console.firebase.google.com
+// 2) Add a Web App and paste its config below.
+// 3) Enable Authentication (Email/Password), Firestore and Storage as needed.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+const configured = !Object.values(firebaseConfig).some(v => String(v).includes("PASTE_") || String(v).includes("YOUR_"));
+let auth = null, db = null, currentUser = null, mode = "login";
+if (configured) {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app); db = getFirestore(app);
+  onAuthStateChanged(auth, user => { currentUser = user; document.getElementById("accountBtn").textContent = user ? "Account" : "Login"; });
+} else {
+  console.info("Firebase not configured yet. Website UI works; connect Firebase to enable cloud accounts and database.");
+}
+
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+$("menuToggle").addEventListener("click", () => $("nav").classList.toggle("open"));
+$("nav").querySelectorAll("a").forEach(a => a.addEventListener("click", () => $("nav").classList.remove("open")));
+$("themeBtn").addEventListener("click", () => document.body.classList.toggle("light"));
+$("accountBtn").addEventListener("click", () => {
+  if (currentUser) {
+    if (confirm(`Logged in as ${currentUser.email}. Sign out?`)) signOut(auth);
+  } else $("accountDialog").showModal();
+});
+$("loginTab").onclick = () => setMode("login");
+$("signupTab").onclick = () => setMode("signup");
+function setMode(next) {
+  mode = next; $("loginTab").classList.toggle("active", mode === "login"); $("signupTab").classList.toggle("active", mode === "signup");
+  $("authForm").querySelector("button").textContent = mode === "login" ? "Login" : "Create account";
+}
+$("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!configured) { $("authStatus").textContent = "Dura Firebase config app.js keessatti guutuu qabda."; return; }
+  try {
+    const email = $("authEmail").value, password = $("authPassword").value;
+    if (mode === "signup") await createUserWithEmailAndPassword(auth, email, password);
+    else await signInWithEmailAndPassword(auth, email, password);
+    $("authStatus").textContent = "Milkaa'e."; $("accountDialog").close();
+  } catch (err) { $("authStatus").textContent = readableError(err); }
+});
+function readableError(err) { return err?.message?.replace("Firebase: ", "") || "Dogoggorri uumame."; }
+
+$("bookingForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+  const message = `Nagaa Reedii ElectroTech, maqaan koo ${data.name}. Bilbila: ${data.phone}. Meeshaa: ${data.device}. Rakkoo: ${data.details}`;
+  if (configured) {
+    try { await addDoc(collection(db, "repairRequests"), {...data, status:"new", createdAt:serverTimestamp()}); $("bookingStatus").textContent = "Ajajni kee galmaa'eera."; }
+    catch (err) { $("bookingStatus").textContent = "Database irratti rakkoo uumame. WhatsApp fayyadami."; }
+  }
+  window.open(`https://wa.me/251940079701?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+  e.currentTarget.reset();
+});
+
+let products = [];
+async function loadProducts() {
+  if (!configured) { renderProducts([]); return; }
+  try {
+    const snap = await getDocs(query(collection(db, "products"), orderBy("createdAt", "desc")));
+    products = snap.docs.map(d => ({id:d.id,...d.data()})); renderProducts(products);
+  } catch (e) { renderProducts([]); }
+}
+function renderProducts(items) {
+  const grid = $("productGrid");
+  if (!items.length) { grid.innerHTML = '<div class="empty">Meeshaaleen ammaaf hin jirani. Admin yoo taate Firestore collection "products" keessatti dabaluu dandeessa.</div>'; return; }
+  grid.innerHTML = items.map(p => `<article class="product-card"><div class="service-icon">📦</div><small>${escapeHtml(p.category || "Product")}</small><h3>${escapeHtml(p.name || "Meeshaa")}</h3><p>${escapeHtml(p.description || "")}</p><b>${escapeHtml(p.price || "Gatii gaafadhu")}</b><p><a class="primary small" target="_blank" rel="noopener" href="https://wa.me/251940079701?text=${encodeURIComponent("Meeshaa kana barbaada: "+(p.name||""))}">Ajajii WhatsApp</a></p></article>`).join("");
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+$("productSearch").addEventListener("input", filterProducts);
+$("categoryFilter").addEventListener("change", filterProducts);
+function filterProducts() {
+  const term = $("productSearch").value.toLowerCase(), category = $("categoryFilter").value;
+  renderProducts(products.filter(p => (!category || p.category === category) && `${p.name||""} ${p.description||""}`.toLowerCase().includes(term)));
+}
+loadProducts();
+
+// Simple language toggle for primary navigation and hero labels.
+let english = false;
+$("langBtn").addEventListener("click", () => {
+  english = !english; $("langBtn").textContent = english ? "OM" : "EN";
+  const labels = english
+    ? {home:"Home",services:"Services",shop:"Products",booking:"Repair Booking",contact:"Contact"}
+    : {home:"Mana",services:"Tajaajila",shop:"Meeshaalee",booking:"Ajaja Suphaa",contact:"Nu qunnami"};
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = labels[el.dataset.i18n]);
+});

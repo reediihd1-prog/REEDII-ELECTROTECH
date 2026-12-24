@@ -1,55 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="om">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
-<meta name="description" content="Reedii ElectroTech - Mobile, computer, software, solar, network and electronics services in Nageellee Manya.">
-<title>Reedii ElectroTech | Technology & Repair Services</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reedii ElectroTech - Suphaa bilbilaa, computer, software, solar fi meeshaalee elektirooniksii.">
+  <title>Reedii ElectroTech</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#home"><span class="logo">⚡</span><span>REEDII ELECTROTECH<small>TECHNOLOGY & REPAIR</small></span></a>
-<nav class="links" id="navlinks"><a href="#home" data-om>Mana</a><a href="#home" data-en>Home</a><a href="#about" data-om>Waa'ee Keenya</a><a href="#about" data-en>About</a><a href="#services" data-om>Tajaajiloota</a><a href="#services" data-en>Services</a><a href="#process" data-om>Adeemsa Hojii</a><a href="#process" data-en>How We Work</a><a href="#contact" data-om>Nu Qunnamaa</a><a href="#contact" data-en>Contact</a></nav>
-<div class="navright"><button class="icon-btn" onclick="openPanel('accountPanel')" aria-label="Account">♙</button><button class="icon-btn" onclick="openPanel('settingsPanel')" aria-label="Settings">⚙</button><button class="lang" id="langBtn" onclick="toggleLang()">EN</button><button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')" aria-label="Open menu">☰</button></div>
-</div></header>
-<main>
-<section class="search-band"><div class="wrap search-row"><div><strong data-om>Waa barbaaddu barbaadi</strong><strong data-en>Find a service</strong><small data-om>Tajaajila maqaa isaatiin barbaadi.</small><small data-en>Search by service name or keyword.</small></div><input id="serviceSearch" type="search" placeholder="Search services..." oninput="filterServices()" aria-label="Search services"><button class="btn primary" onclick="filterServices()">⌕ <span data-om>Barbaadi</span><span data-en>Search</span></button></div></section>
-<section class="hero" id="home"><div class="wrap hero-grid">
-<div><span class="eyebrow"><i></i><span data-om>Furmaata Teknooloojii Amanamaa</span><span data-en>Reliable Technology Solutions</span></span>
-<h1><span data-om>Teknooloojii Kee,<br><span class="gradient">Furmaata Keenya.</span></span><span data-en>Your Technology,<br><span class="gradient">Our Solution.</span></span></h1>
-<p data-om>Reedii ElectroTech keessatti mobile, computer, software, solar, network fi meeshaalee elektirooniksii irratti tajaajila suphaa fi deeggarsa teknooloojii argatta.</p>
-<p data-en>At Reedii ElectroTech, we provide repair and technology support for mobile phones, computers, software, solar systems, networks and electronic devices.</p>
-<div class="actions"><a class="btn primary" href="tel:+251940079701">☎ <span data-om>Amma Bilbili</span><span data-en>Call Now</span></a><a class="btn secondary" href="#services">▦ <span data-om>Tajaajila Ilaali</span><span data-en>Explore Services</span></a><a class="btn green" href="https://t.me/Reediihd" target="_blank" rel="noopener">➤ Telegram</a></div>
-<div class="stats"><div class="stat"><b>10+</b><span data-om>Gosa tajaajilaa</span><span data-en>Service categories</span></div><div class="stat"><b>2</b><span data-om>Afaan website</span><span data-en>Website languages</span></div><div class="stat"><b>1</b><span data-om>Bakka tajaajilaa</span><span data-en>Service location</span></div></div>
-</div>
-<div class="hero-card"><span class="chip">REPAIR • SOFTWARE • SUPPORT</span><div class="device-art"><div class="phone">📱</div><div class="laptop">💻</div></div><div class="hero-card-bottom"><div><strong>REEDII ELECTROTECH</strong><small data-om>Mobile • Computer • Electronics</small><small data-en>Mobile • Computer • Electronics</small></div><span style="font-size:30px">⚡</span></div></div>
-</div></section>
-<section id="about"><div class="wrap two"><div class="feature"><span class="kicker" data-om>WAA'EE KEENYA</span><span class="kicker" data-en>ABOUT US</span><h3 data-om>Furmaata teknooloojii bakka tokkotti.</h3><h3 data-en>Your technology support in one place.</h3><p data-om>Reedii ElectroTech tajaajila suphaa meeshaalee elektirooniksii fi deeggarsa software irratti xiyyeeffata. Rakkoo meeshaa keessanii adda baasnee, furmaata mijataa isin waliin mari'anna.</p><p data-en>Reedii ElectroTech focuses on electronics repair and software support. We diagnose device issues and discuss practical solutions with our customers.</p></div><div class="feature"><span class="kicker" data-om>KAAYYOO KEENYA</span><span class="kicker" data-en>OUR APPROACH</span><h3 data-om>Qulqullina, amanamummaa fi tajaajila gaarii.</h3><h3 data-en>Quality, trust and helpful service.</h3><ul><li data-om>Rakkoo meeshaa sirriitti qorachuu.</li><li data-en>Careful device diagnosis.</li><li data-om>Hojii jalqabuu dura baasii irratti walii galuu.</li><li data-en>Agreeing on costs before work begins.</li><li data-om>Meeshaa suphame qorachuun deebisuu.</li><li data-en>Testing devices before handover.</li></ul></div></div></section>
-<section id="services"><div class="wrap"><div class="section-head"><span class="kicker" data-om>TAJAAJILOOTA KEENYA</span><span class="kicker" data-en>OUR SERVICES</span><h2 data-om>Waan teknooloojii barbaaddan hunda</h2><h2 data-en>Technology services you can rely on</h2><p data-om>Tajaajila keenya keessaa filadhaa. Odeeffannoo dabalataaf nu qunnamaa.</p><p data-en>Explore our services and contact us for more information.</p></div>
-<div class="grid">
-<article class="card"><div class="ico">📱</div><h3 data-om>Suphaa Mobile</h3><h3 data-en>Mobile Phone Repair</h3><p data-om>Screen, charging, battery, speaker, camera, motherboard fi rakkoo hardware adda addaa qorachuu fi suphuu.</p><p data-en>Screen, charging, battery, speaker, camera, motherboard and other hardware diagnostics and repairs.</p><ul><li>Screen & display</li><li>Charging port & battery</li><li>Speaker, mic & camera</li><li>Motherboard diagnosis</li></ul></article>
-<article class="card"><div class="ico">⚙️</div><h3 data-om>Mobile Software</h3><h3 data-en>Mobile Software</h3><p data-om>Android installation, firmware, update, recovery, bootloop fi rakkoo software.</p><p data-en>Android installation, firmware, updates, recovery, bootloop and software troubleshooting.</p><ul><li>Firmware & system update</li><li>Software installation</li><li>System recovery</li><li>Backup & restore</li></ul></article>
-<article class="card"><div class="ico">🔐</div><h3 data-om>FRP fi Unlock Support</h3><h3 data-en>FRP & Unlock Support</h3><p data-om>FRP, Google account, SIM/network lock fi password recovery irratti deeggarsa seera qabeessa.</p><p data-en>Authorized assistance with FRP, Google account, SIM/network locks and password recovery.</p><ul><li>FRP recovery assistance</li><li>Account recovery</li><li>Network & SIM lock support</li><li>PIN / pattern recovery</li></ul></article>
-<article class="card"><div class="ico">💻</div><h3 data-om>Suphaa Computer</h3><h3 data-en>Computer & Laptop Repair</h3><p data-om>Desktop fi laptop hardware, motherboard, RAM, SSD, screen fi power system qorachuu.</p><p data-en>Desktop and laptop hardware, motherboard, RAM, SSD, screen and power system diagnostics.</p><ul><li>Hardware repair</li><li>RAM & SSD upgrade</li><li>Screen & keyboard</li><li>Maintenance</li></ul></article>
-<article class="card"><div class="ico">🖥️</div><h3 data-om>Computer Software & System</h3><h3 data-en>Computer Software & Systems</h3><p data-om>Windows, Linux, driver, Office, antivirus, system recovery fi installation.</p><p data-en>Windows, Linux, drivers, Office, antivirus, system recovery and installation.</p><ul><li>Windows 10 / 11</li><li>Linux installation</li><li>Drivers & applications</li><li>Virus removal & backup</li></ul></article>
-<article class="card"><div class="ico">☀️</div><h3 data-om>Tajaajila Solar</h3><h3 data-en>Solar Technology</h3><p data-om>Solar panel, inverter, battery, charge controller fi wiring solar.</p><p data-en>Solar panels, inverters, batteries, charge controllers and solar wiring.</p><ul><li>Panel installation</li><li>Inverter setup</li><li>Battery connections</li><li>System maintenance</li></ul></article>
-<article class="card"><div class="ico">🔋</div><h3 data-om>Tajaajila Battery</h3><h3 data-en>Battery Services</h3><p data-om>Battery qorachuu, jijjiiruu, charging system fi rakkoo power adda baasuu.</p><p data-en>Battery testing, replacement, charging system and power troubleshooting.</p><ul><li>Battery testing</li><li>Battery replacement</li><li>Charging diagnosis</li><li>Solar battery support</li></ul></article>
-<article class="card"><div class="ico">🔌</div><h3 data-om>Wiring & Electronics</h3><h3 data-en>Wiring & Electronics</h3><p data-om>Wiring, electrical connection, circuit, charger, adapter fi power supply.</p><p data-en>Wiring, electrical connections, circuits, chargers, adapters and power supplies.</p><ul><li>Electrical wiring</li><li>Circuit troubleshooting</li><li>Power supply repair</li><li>Electronic components</li></ul></article>
-<article class="card"><div class="ico">📡</div><h3 data-om>Network & Internet</h3><h3 data-en>Network & Internet</h3><p data-om>Wi-Fi, router, LAN, internet connection fi network configuration.</p><p data-en>Wi-Fi, router, LAN, internet connection and network configuration.</p><ul><li>Router setup</li><li>Wi-Fi configuration</li><li>LAN setup</li><li>Connectivity diagnosis</li></ul></article>
-<article class="card"><div class="ico">🌐</div><h3 data-om>Social Media & Digital</h3><h3 data-en>Social Media & Digital</h3><p data-om>Facebook, Telegram, WhatsApp, Instagram, TikTok, YouTube fi digital profile.</p><p data-en>Facebook, Telegram, WhatsApp, Instagram, TikTok, YouTube and digital profile support.</p><ul><li>Account setup & recovery</li><li>Business page setup</li><li>Account security</li><li>Email configuration</li></ul></article>
-</div></div></section>
-<section id="process"><div class="wrap"><div class="section-head"><span class="kicker" data-om>ADEEMSA HOJII</span><span class="kicker" data-en>HOW WE WORK</span><h2 data-om>Akkaataa tajaajila itti kenninu</h2><h2 data-en>Our service process</h2><p data-om>Hojii iftoomina qabu, marii fi waliigaltee irratti hundaa'e.</p><p data-en>A clear process built on communication and approval.</p></div><div class="steps"><div class="step"><b>01</b><strong data-om>Nu qunnamaa</strong><strong data-en>Contact us</strong><span data-om>Rakkoo meeshaa keessanii ibsaa.</span><span data-en>Tell us about your device issue.</span></div><div class="step"><b>02</b><strong data-om>Qorannoo</strong><strong data-en>Diagnosis</strong><span data-om>Rakkoo meeshaa adda baasna.</span><span data-en>We inspect and diagnose the issue.</span></div><div class="step"><b>03</b><strong data-om>Waliigaltee</strong><strong data-en>Approval</strong><span data-om>Furmaataa fi baasii irratti walii galla.</span><span data-en>We agree on the solution and cost.</span></div><div class="step"><b>04</b><strong data-om>Suphaa fi qorannoo</strong><strong data-en>Repair & test</strong><span data-om>Hojii xumuree meeshaa qoranna.</span><span data-en>We complete the work and test the device.</span></div></div></div></section>
-<section id="gallery"><div class="wrap"><div class="section-head"><span class="kicker" data-om>GALERII</span><span class="kicker" data-en>WORK GALLERY</span><h2 data-om>Meeshaalee fi hojii teknooloojii</h2><h2 data-en>Technology & repair workspace</h2><p data-om>Gosa hojii Reedii ElectroTech.</p><p data-en>A look at the services and technology we work with.</p></div><div class="gallery-grid"><div class="gallery-tile"><span>📱</span><b>Mobile Repair</b></div><div class="gallery-tile"><span>💻</span><b>Computer & Software</b></div><div class="gallery-tile"><span>☀️</span><b>Solar Technology</b></div><div class="gallery-tile"><span>🔌</span><b>Electronics</b></div></div></div></section>
-<section id="reviews"><div class="wrap"><div class="section-head"><span class="kicker" data-om>YAADA MAAMILTOOTAA</span><span class="kicker" data-en>CUSTOMER REVIEWS</span><h2 data-om>Yaada keessan nuuf barreessaa</h2><h2 data-en>Share your feedback</h2></div><div class="review-layout"><form class="feature review-form" id="reviewForm"><label for="reviewName">Name</label><input id="reviewName" required maxlength="50" placeholder="Your name"><label for="reviewText">Review</label><textarea id="reviewText" required maxlength="400" rows="4" placeholder="Write your feedback"></textarea><button class="btn primary" type="submit">Submit review</button><small class="muted">Reviews are saved only in this browser in this demo.</small></form><div id="reviewList" class="review-list"><div class="review-card"><b>Reedii ElectroTech</b><p>Thank you for choosing our technology services.</p></div></div></div></div></section>
-<section id="contact"><div class="wrap"><div class="contact"><div><span class="kicker" data-om>NU QUNNAMAA</span><span class="kicker" data-en>GET IN TOUCH</span><h2 data-om>Rakkoo teknooloojii qabduu?</h2><h2 data-en>Need technology support?</h2><p data-om>Nu qunnamaa. Tajaajila barbaaddan irratti isin gargaaruuf qophiidha.</p><p data-en>Get in touch with us. We are ready to discuss the service you need.</p><div class="actions"><a class="btn primary" href="tel:+251940079701">☎ <span data-om>Bilbili</span><span data-en>Call us</span></a><a class="btn green" href="https://t.me/Reediihd" target="_blank" rel="noopener">➤ Telegram</a></div></div><div class="contact-list"><form class="message-form" id="messageForm"><h3 data-om>Ergaa nuuf ergaa</h3><h3 data-en>Send us a message</h3><input id="messageName" required placeholder="Your name"><input id="messagePhone" placeholder="Phone number"><textarea id="messageText" required rows="4" placeholder="How can we help?"></textarea><button class="btn green" type="submit">➤ <span data-om>WhatsApp irratti ergi</span><span data-en>Send via WhatsApp</span></button></form><div class="contact-item"><i>📍</i><div><small data-om>Bakka</small><small data-en>Location</small><strong>Nageellee Manya, Ethiopia</strong></div></div><a class="contact-item" href="tel:+251940079701"><i>📞</i><div><small data-om>Bilbila</small><small data-en>Phone</small><strong>+251940079701</strong></div></a><div class="contact-item"><i>✉️</i><div><small>Email</small><strong>reedielectrotach@gmail.com</strong></div></div><a class="contact-item" href="https://t.me/Reediihd" target="_blank" rel="noopener"><i>✈️</i><div><small>Telegram</small><strong>@Reediihd</strong></div></a></div></div></div></section>
-</main>
-<div class="panel-backdrop" id="panelBackdrop" onclick="closePanels()"></div>
-<aside class="side-panel" id="accountPanel"><button class="close-panel" onclick="closePanels()">×</button><h2>Account</h2><p class="muted">Local profile for this browser.</p><form id="accountForm"><label>Your name</label><input id="profileName" placeholder="Enter your name"><label>Email</label><input id="profileEmail" type="email" placeholder="Email address"><button class="btn primary" type="submit">Save profile</button></form><p id="accountStatus" class="muted"></p></aside>
-<aside class="side-panel" id="settingsPanel"><button class="close-panel" onclick="closePanels()">×</button><h2>Settings</h2><label class="setting-line">Dark / Light mode <button class="btn secondary" onclick="toggleTheme()">Toggle theme</button></label><label class="setting-line">Language <button class="btn secondary" onclick="toggleLang()">Change language</button></label><label class="setting-line">Notifications <button class="btn secondary" onclick="showToast('No new notifications.')">Check notifications</button></label><hr><button class="btn secondary" onclick="shareSite()">↗ Share website</button></aside>
-<div id="toast" class="toast" role="status"></div>
-<footer><div class="wrap foot"><span>© <span id="year"></span> REEDII ELECTROTECH. <span data-om mirga hundi eegama.</span><span data-en>All rights reserved.</span></span><span>Mobile • Computer • Software • Electronics</span></div></footer>
-<a class="float" href="https://t.me/Reediihd" target="_blank" rel="noopener" aria-label="Telegram">➤</a>
-<script src="app.js" defer></script>
-</body></html>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">RE</span><span>Reedii <b>ElectroTech</b><small>Technology & Repair Service</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <nav id="nav">
+      <a href="#home" data-i18n="home">Mana</a><a href="#services" data-i18n="services">Tajaajila</a>
+      <a href="#shop" data-i18n="shop">Meeshaalee</a><a href="#booking" data-i18n="booking">Ajaja Suphaa</a>
+      <a href="#contact" data-i18n="contact">Nu qunnami</a>
+    </nav>
+    <div class="header-actions"><button class="icon-btn" id="langBtn">EN</button><button class="icon-btn" id="themeBtn" aria-label="Dark mode">☾</button><button class="primary small" id="accountBtn">Login</button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">⚡ Smart technology solutions</span>
+        <h1>Teknooloojii kee<br><span>nu biraan furmaata argata.</span></h1>
+        <p>Suphaa bilbilaa, computer, software, solar fi meeshaalee elektirooniksii tajaajila amanamaa.</p>
+        <div class="hero-buttons"><a class="primary" href="#booking">Tajaajila ajajii</a><a class="secondary" href="#services">Tajaajila keenya ilaali</a></div>
+        <div class="hero-stats"><div><b>6+</b><small>Tajaajila gurguddoo</small></div><div><b>2</b><small>Afaan</small></div><div><b>24/7</b><small>Ergaa nuuf ergi</small></div></div>
+      </div>
+      <div class="hero-art"><div class="glow"></div><div class="device-card laptop">💻<small>Computer</small></div><div class="device-card phone">📱<small>Mobile</small></div><div class="device-card chip">⚙️<small>Technology</small></div><div class="hero-orbit">RE</div></div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading"><span class="eyebrow">WHAT WE DO</span><h2>Tajaajila keenya</h2><p>Meeshaalee fi rakkoolee teknooloojii irratti gargaarsa argadhu.</p></div>
+      <div class="service-grid">
+        <article class="service-card"><div class="service-icon">📱</div><h3>Suphaa Mobile</h3><p>Rakkoo bilbilaa adda baasuu fi suphuu.</p></article>
+        <article class="service-card"><div class="service-icon">💻</div><h3>Computer & Laptop</h3><p>Suphaa, installation fi sirna computer.</p></article>
+        <article class="service-card"><div class="service-icon">🧩</div><h3>Software & System</h3><p>Software install, update fi troubleshooting.</p></article>
+        <article class="service-card"><div class="service-icon">☀️</div><h3>Solar</h3><p>Gorsa, installation fi suphaa solar.</p></article>
+        <article class="service-card"><div class="service-icon">🔋</div><h3>Battery & Charger</h3><p>Battery fi meeshaalee chaarjii qorachuu.</p></article>
+        <article class="service-card"><div class="service-icon">🔌</div><h3>Electronics</h3><p>Wiring fi meeshaalee elektirooniksii biroo.</p></article>
+      </div>
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="section-heading"><span class="eyebrow">OUR STORE</span><h2>Meeshaalee elektirooniksii</h2><p>Meeshaalee dabaluu fi gatii isaanii Admin Panel irraa bulchuu dandeessa.</p></div>
+      <div class="shop-tools"><input id="productSearch" type="search" placeholder="Meeshaa barbaadi..."><select id="categoryFilter"><option value="">Gosa hunda</option><option>Mobile</option><option>Computer</option><option>Accessories</option><option>Solar</option></select></div>
+      <div class="product-grid" id="productGrid"><div class="empty">Meeshaaleen yeroo ammaa hin dabal amne.</div></div>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="booking-copy"><span class="eyebrow">REPAIR REQUEST</span><h2>Suphaa kee online ajajii</h2><p odeeffannoo kee guuti. Gareen keenya si qunnamuuf yaala.</p><div class="contact-line">☎ <b>+251 940 079 701</b></div><div class="contact-line">📍 <b>Nageellee Manya, Ethiopia</b></div></div>
+      <form id="bookingForm" class="form-card">
+        <label>Maqaa kee<input name="name" required placeholder="Maqaa guutuu"></label>
+        <label>Lakkoofsa bilbilaa<input name="phone" required type="tel" placeholder="+251..."></label>
+        <label>Meeshaa<select name="device" required><option value="">Filadhu</option><option>Mobile</option><option>Computer / Laptop</option><option>Solar</option><option>Meeshaa elektirooniksii biraa</option></select></label>
+        <label>Rakkoo jiru<textarea name="details" rows="4" required placeholder="Rakkoo meeshaa kee ibsi..."></textarea></label>
+        <button class="primary" type="submit">Ajaja ergi</button><p class="form-note" id="bookingStatus">Ergaan kee WhatsApp irratti qophaa'a.</p>
+      </form>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-heading"><span class="eyebrow">CONTACT US</span><h2>Nu qunnami</h2><p>Gaaffii ykn gorsa yoo barbaadde nu qunnami.</p></div>
+      <div class="contact-grid"><a class="contact-card" href="https://wa.me/251940079701" target="_blank" rel="noopener">🟢 <b>WhatsApp</b><span>Ergaa nuuf ergi</span></a><a class="contact-card" href="tel:+251940079701">📞 <b>Bilbila</b><span>+251 940 079 701</span></a><a class="contact-card" href="mailto:reedielectrotach@gmail.com">✉️ <b>Email</b><span>reedielectrotach@gmail.com</span></a></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">RE</span><span>Reedii <b>ElectroTech</b><small>Technology & Repair Service</small></span></a><p>© <span id="year"></span> Reedii ElectroTech. Mirgi hundi eegameera.</p><a href="#home">Gara gubbaatti ↑</a></footer>
+
+  <dialog id="accountDialog" class="modal"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>Account</h2><p>Firebase qindeessuun booda login fi galmee account ni hojjetu.</p><div class="auth-tabs"><button id="loginTab" class="active">Login</button><button id="signupTab">Sign up</button></div><form id="authForm" class="auth-form"><input id="authEmail" type="email" placeholder="Email" required><input id="authPassword" type="password" placeholder="Password (yoo xiqqaate 6)" minlength="6" required><button class="primary" type="submit">Continue</button><p id="authStatus" class="form-note"></p></form></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
