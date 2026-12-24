@@ -1,36 +1,44 @@
-# Reedii ElectroTech Website
+# Reedii ElectroTech - Telegram Website
 
-Website starter kan Afaan Oromoo fi English, mobile-friendly, qabu.
+Website kana keessatti customer ergaa, booking request, yaada fi komii erguu danda'a. Ergaan server irraa Telegram channel/group irratti darba.
 
-## Faayiloota
-- `index.html` - fuula website
-- `style.css` - dizaayinii responsive
-- `app.js` - interaction, Firebase Authentication, Firestore, booking fi product list
-- `firestore.rules` - security rules jalqabaa
+## 1. Telegram bot qopheessi
+1. Telegram keessatti `@BotFather` bani.
+2. `/newbot` barreessi, maqaa fi username bot keetiif kenni.
+3. BotFather irraa **bot token** argatta. Token kana nama biraatti hin kennin.
+4. Bot kee channel `@Reediielectrotech` irratti admin godhi, permission **Post Messages** kenni.
+5. Yoo group fayyadamte, bot sana group keessa galchi. Chat ID sirrii `.env` keessatti kaa'i.
 
-## Akka jalqabdu
-1. ZIP kana baasi (extract).
-2. `app.js` bani; `firebaseConfig` keessatti odeeffannoo Firebase Web App kee galchi.
-3. Firebase Console keessatti Authentication > Sign-in method > Email/Password enable godhi.
-4. Firestore Database uumi; `firestore.rules` keessa jiru rules keessatti maxxansi.
-5. Website static hosting irratti maxxansi (Firebase Hosting, Netlify ykn GitHub Pages).
-6. `index.html` kallattiin double-click gochuun module imports browser tokko tokko keessatti hin hojjetu; local server ykn hosting fayyadami.
+> Channel username kee `@Reediielectrotech` dha. Channel irratti bot ergaa maxxansuuf admin ta'uu qaba. Token malee website ergaa Telegram erguu hin danda'u.
 
-## Firebase collections
-- `products`: fields `name`, `description`, `category`, `price`, `createdAt`
-- `repairRequests`: fields `name`, `phone`, `device`, `details`, `status`, `createdAt`
+## 2. Website jalqabi
+Node.js 18+ install godhi. Folder kana terminal keessatti bani, achiis:
 
-## Barbaachisaa: Admin fi nageenya
-Kun starter project dha, admin dashboard guutuu miti. Product management fi repair-request management admin-only gochuuf Firebase Authentication custom claims / role-based rules qindeessuun barbaachisa. `firestore.rules` keessatti write permission public hin banamin. API keys Firebase web config keessatti mul'achuun isaa normal dha; garuu database rules sirrii ta'uu qabu. Password ykn private key koodii keessatti hin kaa'in.
+```bash
+npm install
+```
 
-## Odeeffannoo daldalaa
-- Maqaa: Reedii ElectroTech
-- Teessoo: Nageellee Manya, Ethiopia
-- Bilbila: +251 940 079 701
-- Email: reedielectrotach@gmail.com
+`.env.example` copy godhi, maqaa isaa `.env` godhi. Token kee keessa kaa'i:
 
-## Wantoota itti aanan
-- Firebase config kee galchuu
-- Admin role fi admin dashboard nageenya qabu ijaaruu
-- Suuraa/logo daldalaa kee dabaluu
-- Product data fi gatii dhugaa galchuu
+```env
+TELEGRAM_BOT_TOKEN=BOT_TOKEN_KEE
+TELEGRAM_CHAT_ID=@Reediielectrotech
+PORT=3000
+```
+
+Achiin booda:
+
+```bash
+npm start
+```
+
+Browser keessatti `http://localhost:3000` bani.
+
+## 3. Internet irratti maxxansi
+Server Node.js deeggaru irratti deploy godhi (Render, Railway, VPS, kkf). Environment variables `TELEGRAM_BOT_TOKEN` fi `TELEGRAM_CHAT_ID` dashboard hosting keessatti kaa'i.
+
+## Nageenya
+- `.env` ykn bot token website frontend keessatti hin kaa'in.
+- `.env` GitHub irratti hin upload godhin.
+- Website public taanaan HTTPS fayyadami.
+- Kun starter project dha; domain fi hosting mataa keetii irratti deploy gochuun barbaachisa.

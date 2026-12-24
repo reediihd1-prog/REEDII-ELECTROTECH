@@ -3,72 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Reedii ElectroTech - Suphaa bilbilaa, computer, software, solar fi meeshaalee elektirooniksii.">
-  <title>Reedii ElectroTech</title>
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Reedii ElectroTech - Suphaa mobile, computer, software fi meeshaalee elektirooniksii.">
+  <title>Reedii ElectroTech | Contact</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home"><span class="brand-mark">RE</span><span>Reedii <b>ElectroTech</b><small>Technology & Repair Service</small></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
-    <nav id="nav">
-      <a href="#home" data-i18n="home">Mana</a><a href="#services" data-i18n="services">Tajaajila</a>
-      <a href="#shop" data-i18n="shop">Meeshaalee</a><a href="#booking" data-i18n="booking">Ajaja Suphaa</a>
-      <a href="#contact" data-i18n="contact">Nu qunnami</a>
-    </nav>
-    <div class="header-actions"><button class="icon-btn" id="langBtn">EN</button><button class="icon-btn" id="themeBtn" aria-label="Dark mode">☾</button><button class="primary small" id="accountBtn">Login</button></div>
+  <header class="top">
+    <div class="brand"><img class="logo-image" src="reedii-logo.webp" alt="Reedii ElectroTech logo"><div><strong>REEDII</strong><small>ElectroTech</small></div></div>
+    <a class="telegram-link" href="https://t.me/Reediielectrotech" target="_blank" rel="noopener">Telegram ↗</a>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <span class="eyebrow">⚡ Smart technology solutions</span>
-        <h1>Teknooloojii kee<br><span>nu biraan furmaata argata.</span></h1>
-        <p>Suphaa bilbilaa, computer, software, solar fi meeshaalee elektirooniksii tajaajila amanamaa.</p>
-        <div class="hero-buttons"><a class="primary" href="#booking">Tajaajila ajajii</a><a class="secondary" href="#services">Tajaajila keenya ilaali</a></div>
-        <div class="hero-stats"><div><b>6+</b><small>Tajaajila gurguddoo</small></div><div><b>2</b><small>Afaan</small></div><div><b>24/7</b><small>Ergaa nuuf ergi</small></div></div>
-      </div>
-      <div class="hero-art"><div class="glow"></div><div class="device-card laptop">💻<small>Computer</small></div><div class="device-card phone">📱<small>Mobile</small></div><div class="device-card chip">⚙️<small>Technology</small></div><div class="hero-orbit">RE</div></div>
-    </section>
-
-    <section class="section" id="services">
-      <div class="section-heading"><span class="eyebrow">WHAT WE DO</span><h2>Tajaajila keenya</h2><p>Meeshaalee fi rakkoolee teknooloojii irratti gargaarsa argadhu.</p></div>
-      <div class="service-grid">
-        <article class="service-card"><div class="service-icon">📱</div><h3>Suphaa Mobile</h3><p>Rakkoo bilbilaa adda baasuu fi suphuu.</p></article>
-        <article class="service-card"><div class="service-icon">💻</div><h3>Computer & Laptop</h3><p>Suphaa, installation fi sirna computer.</p></article>
-        <article class="service-card"><div class="service-icon">🧩</div><h3>Software & System</h3><p>Software install, update fi troubleshooting.</p></article>
-        <article class="service-card"><div class="service-icon">☀️</div><h3>Solar</h3><p>Gorsa, installation fi suphaa solar.</p></article>
-        <article class="service-card"><div class="service-icon">🔋</div><h3>Battery & Charger</h3><p>Battery fi meeshaalee chaarjii qorachuu.</p></article>
-        <article class="service-card"><div class="service-icon">🔌</div><h3>Electronics</h3><p>Wiring fi meeshaalee elektirooniksii biroo.</p></article>
+    <section class="hero">
+      <span class="eyebrow">TECHNOLOGY • REPAIR • SUPPORT</span>
+      <h1>Reedii <span>ElectroTech</span></h1>
+      <p>Meeshaalee elektirooniksii, mobile, computer, software fi system suphuu.</p>
+      <div class="services">
+        <span>📱 Mobile</span><span>💻 Computer</span><span>☀️ Solar</span>
+        <span>🔧 Software</span><span>🔋 Battery</span><span>🔌 Electronics</span>
       </div>
     </section>
 
-    <section class="section shop-section" id="shop">
-      <div class="section-heading"><span class="eyebrow">OUR STORE</span><h2>Meeshaalee elektirooniksii</h2><p>Meeshaalee dabaluu fi gatii isaanii Admin Panel irraa bulchuu dandeessa.</p></div>
-      <div class="shop-tools"><input id="productSearch" type="search" placeholder="Meeshaa barbaadi..."><select id="categoryFilter"><option value="">Gosa hunda</option><option>Mobile</option><option>Computer</option><option>Accessories</option><option>Solar</option></select></div>
-      <div class="product-grid" id="productGrid"><div class="empty">Meeshaaleen yeroo ammaa hin dabal amne.</div></div>
-    </section>
+    <section class="panel">
+      <div class="panel-head">
+        <div><span class="eyebrow">CONTACT US</span><h2>Ergaa fi Yaada Maamilaa</h2></div>
+        <span class="live">● Online request</span>
+      </div>
+      <p class="hint">Ergaan ati asitti ergitu gara Telegram Reedii ElectroTech ni darba.</p>
+      <form id="contactForm">
+        <label for="name">Maqaa kee</label>
+        <input id="name" name="name" maxlength="80" required placeholder="Maqaa kee barreessi">
 
-    <section class="section booking-section" id="booking">
-      <div class="booking-copy"><span class="eyebrow">REPAIR REQUEST</span><h2>Suphaa kee online ajajii</h2><p odeeffannoo kee guuti. Gareen keenya si qunnamuuf yaala.</p><div class="contact-line">☎ <b>+251 940 079 701</b></div><div class="contact-line">📍 <b>Nageellee Manya, Ethiopia</b></div></div>
-      <form id="bookingForm" class="form-card">
-        <label>Maqaa kee<input name="name" required placeholder="Maqaa guutuu"></label>
-        <label>Lakkoofsa bilbilaa<input name="phone" required type="tel" placeholder="+251..."></label>
-        <label>Meeshaa<select name="device" required><option value="">Filadhu</option><option>Mobile</option><option>Computer / Laptop</option><option>Solar</option><option>Meeshaa elektirooniksii biraa</option></select></label>
-        <label>Rakkoo jiru<textarea name="details" rows="4" required placeholder="Rakkoo meeshaa kee ibsi..."></textarea></label>
-        <button class="primary" type="submit">Ajaja ergi</button><p class="form-note" id="bookingStatus">Ergaan kee WhatsApp irratti qophaa'a.</p>
+        <label for="phone">Lakkoofsa bilbilaa</label>
+        <input id="phone" name="phone" maxlength="30" required placeholder="+251...">
+
+        <label for="type">Gosa ergaa</label>
+        <select id="type" name="type" required>
+          <option value="Gaaffii tajaajilaa">Gaaffii tajaajilaa</option>
+          <option value="Booking / Ajaja suphaa">Booking / Ajaja suphaa</option>
+          <option value="Yaada maamilaa">Yaada maamilaa</option>
+          <option value="Komii">Komii</option>
+          <option value="Kan biraa">Kan biraa</option>
+        </select>
+
+        <label for="language">Afaan</label>
+        <select id="language" name="language">
+          <option>Afaan Oromoo</option><option>English</option><option>አማርኛ</option>
+          <option>Kiswahili</option><option>العربية</option><option>Français</option><option>Español</option>
+        </select>
+
+        <label for="message">Ergaa ykn yaada kee</label>
+        <textarea id="message" name="message" rows="5" maxlength="1200" required placeholder="Ergaa kee asitti barreessi..."></textarea>
+
+        <button id="sendBtn" type="submit">Ergaa Telegram irratti ergi <span>➜</span></button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
       </form>
     </section>
 
-    <section class="section contact-section" id="contact">
-      <div class="section-heading"><span class="eyebrow">CONTACT US</span><h2>Nu qunnami</h2><p>Gaaffii ykn gorsa yoo barbaadde nu qunnami.</p></div>
-      <div class="contact-grid"><a class="contact-card" href="https://wa.me/251940079701" target="_blank" rel="noopener">🟢 <b>WhatsApp</b><span>Ergaa nuuf ergi</span></a><a class="contact-card" href="tel:+251940079701">📞 <b>Bilbila</b><span>+251 940 079 701</span></a><a class="contact-card" href="mailto:reedielectrotach@gmail.com">✉️ <b>Email</b><span>reedielectrotach@gmail.com</span></a></div>
+    <section class="share">
+      <div><h3>Website kana hiriyootaaf qoodi</h3><p>Reedii ElectroTech waliin wal qunnami.</p></div>
+      <button id="shareBtn" class="secondary" type="button">Share website ↗</button>
     </section>
   </main>
 
-  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">RE</span><span>Reedii <b>ElectroTech</b><small>Technology & Repair Service</small></span></a><p>© <span id="year"></span> Reedii ElectroTech. Mirgi hundi eegameera.</p><a href="#home">Gara gubbaatti ↑</a></footer>
-
-  <dialog id="accountDialog" class="modal"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>Account</h2><p>Firebase qindeessuun booda login fi galmee account ni hojjetu.</p><div class="auth-tabs"><button id="loginTab" class="active">Login</button><button id="signupTab">Sign up</button></div><form id="authForm" class="auth-form"><input id="authEmail" type="email" placeholder="Email" required><input id="authPassword" type="password" placeholder="Password (yoo xiqqaate 6)" minlength="6" required><button class="primary" type="submit">Continue</button><p id="authStatus" class="form-note"></p></form></dialog>
-  <script type="module" src="app.js"></script>
+  <footer>
+    <strong>Reedii ElectroTech</strong>
+    <p>Nageellee Manya · Ethiopia</p>
+    <a href="https://t.me/Reediielectrotech" target="_blank" rel="noopener">t.me/Reediielectrotech</a>
+    <small>© <span id="year"></span> Reedii ElectroTech</small>
+  </footer>
+  <script src="app.js"></script>
 </body>
 </html>
