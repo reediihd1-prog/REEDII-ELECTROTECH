@@ -1,59 +1,16 @@
 let english=false;
-function toggleLang(){
-  english=!english;
-  document.body.classList.toggle('english',english);
-  document.documentElement.lang=english?'en':'om';
-  const label=english?'OR':'EN';
-  const langBtn=document.getElementById('langBtn');
-  const settingsLangBtn=document.getElementById('settingsLangBtn');
-  if(langBtn) langBtn.textContent=label;
-  if(settingsLangBtn) settingsLangBtn.textContent=label;
-  try{localStorage.setItem('reedii-language',english?'en':'om')}catch(e){}
-}
-function openPanel(id){
-  closePanels();
-  const panel=document.getElementById(id);
-  if(!panel)return;
-  document.getElementById('panelBackdrop').classList.add('show');
-  panel.classList.add('open');
-  panel.setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
-}
-function closePanels(){
-  document.querySelectorAll('.side-panel').forEach(p=>{p.classList.remove('open');p.setAttribute('aria-hidden','true')});
-  const backdrop=document.getElementById('panelBackdrop');
-  if(backdrop)backdrop.classList.remove('show');
-  document.body.style.overflow='';
-}
-function toggleTheme(){
-  document.body.classList.toggle('light-theme');
-  const light=document.body.classList.contains('light-theme');
-  const btn=document.getElementById('themeBtn');
-  if(btn)btn.textContent=light?'🌙':'☀️';
-  try{localStorage.setItem('reedii-theme',light?'light':'dark')}catch(e){}
-}
-async function shareWebsite(){
-  const shareData={title:'REEDII ELECTROTECH',text:'REEDII ELECTROTECH - Mobile, computer, software, solar and electronics services. Nageellee Manya, Ethiopia.',url:window.location.href};
-  try{if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareData.url);alert('Website link copied!')}else{prompt('Copy website link:',shareData.url)}}catch(e){if(e.name!=='AbortError')alert('Unable to share this link right now.')}
-}
-document.addEventListener('DOMContentLoaded',()=>{
-  const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
-  document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
-  try{
-    const savedLang=localStorage.getItem('reedii-language');
-    if(savedLang==='en'&&!english)toggleLang();
-    if(localStorage.getItem('reedii-theme')==='light'&&!document.body.classList.contains('light-theme'))toggleTheme();
-    document.getElementById('profileName').value=localStorage.getItem('reedii-profile-name')||'';
-    document.getElementById('profileEmail').value=localStorage.getItem('reedii-profile-email')||'';
-  }catch(e){}
-  document.getElementById('profileForm')?.addEventListener('submit',e=>{
-    e.preventDefault();
-    try{localStorage.setItem('reedii-profile-name',document.getElementById('profileName').value.trim());localStorage.setItem('reedii-profile-email',document.getElementById('profileEmail').value.trim());alert('Profile saved on this device.')}catch(err){alert('Could not save profile in this browser.')}
-  });
-  document.getElementById('loginForm')?.addEventListener('submit',e=>{
-    e.preventDefault();
-    const notice=document.getElementById('loginNotice');
-    notice.textContent=english?'Login is a front-end preview only. Connect Firebase Authentication or a secure backend to enable real accounts.':'Login kun fuula agarsiisaa qofa. Account dhugaa hojjechuuf Firebase Authentication ykn backend nageenya qabu walqabsiisuu barbaachisa.';
-  });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanels()});
-});
+function toggleLang(){english=!english;document.body.classList.toggle('english',english);document.documentElement.lang=english?'en':'om';document.getElementById('langBtn').textContent=english?'OR':'EN';}
+function openPanel(id){closePanels();document.getElementById('panelBackdrop').classList.add('show');document.getElementById(id).classList.add('open')}
+function closePanels(){document.querySelectorAll('.side-panel').forEach(p=>p.classList.remove('open'));document.getElementById('panelBackdrop').classList.remove('show')}
+function toggleTheme(){document.body.classList.toggle('light-theme');localStorage.setItem('reediiTheme',document.body.classList.contains('light-theme')?'light':'dark')}
+function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function shareSite(){if(navigator.share){navigator.share({title:'Reedii ElectroTech',text:'Technology and repair services in Nageellee Manya',url:location.href}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>showToast('Website link copied.'))}else showToast('Copy the website address from your browser.')}
+function filterServices(){const q=document.getElementById('serviceSearch').value.trim().toLowerCase();let count=0;document.querySelectorAll('#services .card').forEach(card=>{const match=card.innerText.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)count++});if(q)showToast(count+' matching service(s)');}
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+if(localStorage.getItem('reediiTheme')==='light')document.body.classList.add('light-theme');
+const savedProfile=JSON.parse(localStorage.getItem('reediiProfile')||'{}');document.getElementById('profileName').value=savedProfile.name||'';document.getElementById('profileEmail').value=savedProfile.email||'';
+document.getElementById('accountForm').addEventListener('submit',e=>{e.preventDefault();const profile={name:document.getElementById('profileName').value.trim(),email:document.getElementById('profileEmail').value.trim()};localStorage.setItem('reediiProfile',JSON.stringify(profile));document.getElementById('accountStatus').textContent='Profile saved on this browser.';showToast('Profile saved.')});
+document.getElementById('messageForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('messageName').value.trim(),phone=document.getElementById('messagePhone').value.trim(),msg=document.getElementById('messageText').value.trim();const body=`Hello Reedii ElectroTech, my name is ${name}. ${phone?'My phone: '+phone+'. ':''}${msg}`;location.href='https://wa.me/251940079701?text='+encodeURIComponent(body)});
+function loadReviews(){const list=JSON.parse(localStorage.getItem('reediiReviews')||'[]');const root=document.getElementById('reviewList');list.slice().reverse().forEach(r=>{const card=document.createElement('div');card.className='review-card';const b=document.createElement('b');b.textContent=r.name;const p=document.createElement('p');p.textContent=r.text;card.append(b,p);root.append(card)})}
+document.getElementById('reviewForm').addEventListener('submit',e=>{e.preventDefault();const reviews=JSON.parse(localStorage.getItem('reediiReviews')||'[]');reviews.push({name:document.getElementById('reviewName').value.trim(),text:document.getElementById('reviewText').value.trim()});localStorage.setItem('reediiReviews',JSON.stringify(reviews));document.getElementById('reviewList').innerHTML='';loadReviews();e.target.reset();showToast('Review saved in this browser.')});loadReviews();
