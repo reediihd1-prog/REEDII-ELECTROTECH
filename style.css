@@ -9,5 +9,3 @@ form{display:grid;gap:9px}label{font-size:13px;font-weight:700;margin-top:7px}in
 .share{margin:22px 0 55px;padding:20px 22px;border:1px solid var(--line);border-radius:17px;display:flex;justify-content:space-between;align-items:center;gap:15px}.share h3{margin:0}.share p{margin:3px 0 0;color:var(--muted);font-size:13px}.secondary{margin:0;background:#203650;border:1px solid #3a5b7d;white-space:nowrap}
 footer{text-align:center;padding:27px 15px 35px;border-top:1px solid #ffffff12;color:var(--muted);font-size:13px}footer strong{color:var(--text)}footer p{margin:5px}footer small{display:block;margin-top:18px}
 @media(max-width:520px){.hero{padding-top:48px}.panel-head{align-items:flex-start;flex-direction:column}.share{align-items:flex-start;flex-direction:column}.secondary{width:100%}.top{padding:0 5%}}
-/* Uploaded profile image used as a compact website logo */
-.logo-image{width:42px;height:42px;display:block;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid #39a9ff;box-shadow:0 0 0 3px #39a9ff22}
