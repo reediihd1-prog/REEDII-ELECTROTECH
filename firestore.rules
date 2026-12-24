@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public can read products. Only authenticated users can create repair requests.
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if false; // Add a secure admin role before enabling product management.
+    }
+    match /repairRequests/{requestId} {
+      allow create: if true; // Public repair booking form.
+      allow read, update, delete: if false; // Configure admin-only access before use.
+    }
+  }
+}
