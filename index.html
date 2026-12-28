@@ -1,62 +1,59 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="om">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d30">
-  <meta name="description" content="Reedii ElectroTech - Tajaajila suphaa mobile, computer, solar, software fi meeshaalee elektirooniksii.">
-  <title>Reedii ElectroTech</title><link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17181c">
+<title>Reedii ElectroTech</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="app">
 <header class="topbar">
-  <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
-  <a class="brand-title" href="#home">Reedii ElectroTech</a>
-  <nav class="top-actions"><a class="icon-btn" href="#home" aria-label="Home">⌂</a><button class="icon-btn" id="refreshBtn" aria-label="Refresh">⟳</button><button class="icon-btn" id="shareBtn" aria-label="Share">↗</button></nav>
+  <div class="brand"><div class="logo">RE</div><div><h1>Reedii ElectroTech</h1><small>Technology & Repair Service</small></div></div>
+  <button id="languageToggle" class="text-btn">EN</button>
+  <button id="menuToggle" class="menu-btn" aria-expanded="false" aria-controls="mobileNav">☰</button>
 </header>
-<aside class="drawer" id="drawer">
-  <div class="drawer-head"><img src="profile.jpg" alt="Reedii profile"><div><b>REEDII</b><small>ElectroTech</small></div></div>
-  <a href="#home">Home</a><a href="#services">Tajaajila keenya</a><a href="#contact">Ergaa fi yaada</a><a href="#about">Waa'ee keenya</a>
-  <a class="drawer-telegram" href="https://t.me/Reediielectrotech" target="_blank" rel="noopener">Telegram ↗</a>
-</aside>
-<div class="scrim" id="scrim"></div>
-<section class="profile-strip">
-  <div class="profile-info"><img src="profile.jpg" alt="Reedii"><div><strong>REEDII</strong><span>ElectroTech</span></div></div>
-  <a class="telegram" href="https://t.me/Reediielectrotech" target="_blank" rel="noopener">Telegram ↗</a>
-</section>
+
+<nav id="mobileNav" class="mobile-nav">
+  <a href="#home">Home</a><a href="#services">Services</a><a href="#contact">Contact</a>
+</nav>
+
 <main id="home">
-  <section class="hero">
-    <div class="eyebrow">TECHNOLOGY · REPAIR · SUPPORT</div>
-    <h1>Reedii <span>ElectroTech</span></h1>
-    <p>Meeshaalee elektirooniksii, mobile, computer, software fi system suphuu.</p>
-    <div class="chips">
-      <a href="#services">📱 Mobile</a><a href="#services">💻 Computer</a><a href="#services">☀️ Solar</a><a href="#services">🔧 Software</a><a href="#services">🔋 Battery</a><a href="#services">🔌 Electronics</a>
-    </div>
+  <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search services..."></label>
+  <div class="tabs">
+    <button class="tab active" data-filter="all">All <b>6</b></button>
+    <button class="tab" data-filter="mobile">Mobile</button>
+    <button class="tab" data-filter="computer">Computer</button>
+    <button class="tab" data-filter="other">Other</button>
+  </div>
+
+  <div class="section-title">REEDII ELECTROTECH SERVICES</div>
+  <section id="services" class="service-list">
+    <article class="service-item" data-type="mobile" data-search="mobile repair phone tecno samsung infinix itel"><div class="avatar blue">📱</div><div class="item-copy"><div class="item-head"><h2>Mobile Repair</h2><time>Service</time></div><p>Tecno · Samsung · Infinix · itel</p></div><span class="arrow">›</span></article>
+    <article class="service-item" data-type="mobile" data-search="software system update mobile"><div class="avatar violet">⚙️</div><div class="item-copy"><div class="item-head"><h2>Software & System</h2><time>Service</time></div><p>Software installation and system support</p></div><span class="arrow">›</span></article>
+    <article class="service-item" data-type="computer" data-search="computer laptop desktop repair"><div class="avatar teal">💻</div><div class="item-copy"><div class="item-head"><h2>Computer Service</h2><time>Service</time></div><p>Computer and laptop repair</p></div><span class="arrow">›</span></article>
+    <article class="service-item" data-type="other" data-search="solar battery electricity wiring"><div class="avatar gold">🔋</div><div class="item-copy"><div class="item-head"><h2>Solar & Battery</h2><time>Service</time></div><p>Solar system, battery and wiring</p></div><span class="arrow">›</span></article>
+    <article class="service-item" data-type="other" data-search="electronics repair devices"><div class="avatar teal">🔌</div><div class="item-copy"><div class="item-head"><h2>Electronics Repair</h2><time>Service</time></div><p>Repair of electronic devices</p></div><span class="arrow">›</span></article>
+    <article class="service-item" data-type="other" data-search="contact telegram message phone"><div class="avatar blue">☎</div><div class="item-copy"><div class="item-head"><h2>Contact Reedii</h2><time>Online</time></div><p>+251 940 079 701 · Telegram</p></div><span class="arrow">›</span></article>
   </section>
-  <section class="panel contact-panel" id="contact">
-    <div class="eyebrow">CONTACT US</div><h2>Ergaa fi Yaada Maamilaa</h2>
-    <div class="online"><i></i> Online request</div>
-    <p class="muted">Ergaan ati asitti ergitu gara Telegram Reedii ElectroTech ni darba.</p>
-    <form id="contactForm">
-      <label>Maqaa kee<input name="name" required placeholder="Maqaa kee barreessi"></label>
-      <label>Lakkoofsa bilbilaa<input name="phone" type="tel" placeholder="+251..." required></label>
-      <label>Gosa ergaa<select name="type"><option>Gaaffii tajaajilaa</option><option>Suphaa mobile</option><option>Suphaa computer</option><option>Software fi system</option><option>Solar fi battery</option><option>Yaada / Komii</option><option>Kan biraa</option></select></label>
-      <label>Ergaa kee<textarea name="message" rows="4" required placeholder="Ergaa kee asitti barreessi..."></textarea></label>
-      <button class="primary-btn" type="submit">Ergaa ergi <span>↗</span></button>
-      <p class="form-note" id="formNote">Ergaa kee qopheessinee Telegram banina.</p>
-    </form>
-  </section>
-  <section class="panel services" id="services">
-    <div class="eyebrow">OUR SERVICES</div><h2>Tajaajila Keenya</h2>
-    <div class="service-grid">
-      <article><b>📱</b><h3>Mobile</h3><p>Suphaa bilbilaa fi rakkoo hardware.</p></article>
-      <article><b>💻</b><h3>Computer</h3><p>Suphaa computer, installation fi system.</p></article>
-      <article><b>🛠️</b><h3>Software</h3><p>Software, update fi rakkoo system.</p></article>
-      <article><b>☀️</b><h3>Solar</h3><p>Solar system fi battery support.</p></article>
-      <article><b>🔋</b><h3>Battery</h3><p>Qorannoo fi tajaajila battery.</p></article>
-      <article><b>🔌</b><h3>Electronics</h3><p>Meeshaalee elektirooniksii garaagaraa.</p></article>
-    </div>
-  </section>
-  <section class="panel about" id="about"><div class="eyebrow">ABOUT REEDII</div><h2>Teknooloojii fi Suphaa Amanamaa</h2><p>Reedii ElectroTech tajaajila suphaa fi deeggarsa meeshaalee elektirooniksii, mobile, computer, software, solar fi battery ni kenna.</p><a class="outline-btn" href="https://t.me/Reediielectrotech" target="_blank" rel="noopener">Nu qunnamaa Telegram irratti ↗</a></section>
+  <p id="emptyState" class="empty" hidden>No matching services found.</p>
 </main>
-<footer><strong>REEDII ELECTROTECH</strong><span>Technology · Repair · Support</span><small>© <span id="year"></span> Reedii ElectroTech</small></footer>
+
+<section id="contact" class="contact-panel">
+  <h2>Contact Us</h2><p>Phone: +251 940 079 701</p><p>Email: reedielectrotech@gmail.com</p>
+  <a class="telegram-btn" href="https://t.me/Reediielectrotech" target="_blank" rel="noopener">Message on Telegram</a>
+</section>
+
+<footer>© <span id="year"></span> Reedii ElectroTech · All Rights Reserved</footer>
+
+<nav class="bottom-nav">
+  <a class="nav-item active" href="#home"><span>◉</span>Chats</a>
+  <a class="nav-item" href="#services"><span>▦</span>Services</a>
+  <a class="nav-item" href="#contact"><span>✉</span>Contact</a>
+  <a class="nav-item" href="https://t.me/Reediielectrotech" target="_blank" rel="noopener"><span>◉</span>Profile</a>
+</nav>
+</div>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
