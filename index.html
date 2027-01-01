@@ -1,78 +1,48 @@
 <!doctype html>
-<html lang="om">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Reedii ElectroTech - Suphaa mobile, computer, software fi meeshaalee elektirooniksii.">
-  <title>Reedii ElectroTech | Contact</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b12"><meta name="description" content="Reedii ElectroTech - Electronics, mobile and computer repair, software support and solar services in Nageellee Manya.">
+  <title>Reedii ElectroTech | Technology & Repair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <div class="brand"><img class="logo-image" src="reedii-logo.webp" alt="Reedii ElectroTech logo"><div><strong>REEDII</strong><small>ElectroTech</small></div></div>
-    <a class="telegram-link" href="https://t.me/Reediielectrotech" target="_blank" rel="noopener">Telegram ↗</a>
-  </header>
-
-  <main>
-    <section class="hero">
-      <span class="eyebrow">TECHNOLOGY • REPAIR • SUPPORT</span>
-      <h1>Reedii <span>ElectroTech</span></h1>
-      <p>Meeshaalee elektirooniksii, mobile, computer, software fi system suphuu.</p>
-      <div class="services">
-        <span>📱 Mobile</span><span>💻 Computer</span><span>☀️ Solar</span>
-        <span>🔧 Software</span><span>🔋 Battery</span><span>🔌 Electronics</span>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-head">
-        <div><span class="eyebrow">CONTACT US</span><h2>Ergaa fi Yaada Maamilaa</h2></div>
-        <span class="live">● Online request</span>
-      </div>
-      <p class="hint">Ergaan ati asitti ergitu gara Telegram Reedii ElectroTech ni darba.</p>
-      <form id="contactForm">
-        <label for="name">Maqaa kee</label>
-        <input id="name" name="name" maxlength="80" required placeholder="Maqaa kee barreessi">
-
-        <label for="phone">Lakkoofsa bilbilaa</label>
-        <input id="phone" name="phone" maxlength="30" required placeholder="+251...">
-
-        <label for="type">Gosa ergaa</label>
-        <select id="type" name="type" required>
-          <option value="Gaaffii tajaajilaa">Gaaffii tajaajilaa</option>
-          <option value="Booking / Ajaja suphaa">Booking / Ajaja suphaa</option>
-          <option value="Yaada maamilaa">Yaada maamilaa</option>
-          <option value="Komii">Komii</option>
-          <option value="Kan biraa">Kan biraa</option>
-        </select>
-
-        <label for="language">Afaan</label>
-        <select id="language" name="language">
-          <option>Afaan Oromoo</option><option>English</option><option>አማርኛ</option>
-          <option>Kiswahili</option><option>العربية</option><option>Français</option><option>Español</option>
-        </select>
-
-        <label for="message">Ergaa ykn yaada kee</label>
-        <textarea id="message" name="message" rows="5" maxlength="1200" required placeholder="Ergaa kee asitti barreessi..."></textarea>
-
-        <button id="sendBtn" type="submit">Ergaa Telegram irratti ergi <span>➜</span></button>
-        <p id="status" class="status" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-
-    <section class="share">
-      <div><h3>Website kana hiriyootaaf qoodi</h3><p>Reedii ElectroTech waliin wal qunnami.</p></div>
-      <button id="shareBtn" class="secondary" type="button">Share website ↗</button>
-    </section>
-  </main>
-
-  <footer>
-    <strong>Reedii ElectroTech</strong>
-    <p>Nageellee Manya · Ethiopia</p>
-    <a href="https://t.me/Reediielectrotech" target="_blank" rel="noopener">t.me/Reediielectrotech</a>
-    <small>© <span id="year"></span> Reedii ElectroTech</small>
-  </footer>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="topbar">
+  <a class="brand" href="#home"><img class="brand-logo" src="reedii-logo.webp" alt="Reedii ElectroTech logo"><span><b>REEDII</b><small>ELECTROTECH</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+  <nav id="mainNav"><a href="#home" data-i18n="navHome">Home</a><a href="#services" data-i18n="navServices">Services</a><a href="#about" data-i18n="navAbout">About</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
+  <div class="top-actions"><button class="icon-btn" id="themeToggle" title="Toggle theme">◐</button><select id="language" aria-label="Language"><option value="en">EN</option><option value="om">OR</option></select><a class="button button-small" href="https://t.me/Reediielectrotech" target="_blank" rel="noopener">Telegram ↗</a></div>
+</header>
+<main>
+<section class="hero section" id="home">
+  <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">YOUR TRUSTED TECHNOLOGY PARTNER</span></div>
+    <h1 data-i18n="heroTitle">Technology made <em>simple.</em><br>Repairs made reliable.</h1>
+    <p data-i18n="heroText">Electronics, mobile and computer repair, software support and solar solutions in one place.</p>
+    <div class="hero-buttons"><a class="button" href="#services" data-i18n="explore">Explore services <span>→</span></a><a class="button button-outline" href="#contact" data-i18n="contactUs">Contact us</a></div>
+    <div class="hero-meta"><div><b>01</b><span data-i18n="quality">Quality service</span></div><div><b>02</b><span data-i18n="support">Customer support</span></div><div><b>03</b><span data-i18n="solutions">Practical solutions</span></div></div>
+  </div>
+  <div class="hero-art" aria-label="Abstract technology illustration"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="device-card"><div class="device-top"><i></i><i></i><i></i><span>RE / TECH</span></div><div class="device-screen"><div class="screen-chip">RE</div><div class="screen-line"></div><div class="screen-line short"></div><div class="screen-bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="device-base"></div></div><div class="float-tag tag-one">⌘ SOFTWARE</div><div class="float-tag tag-two">⚡ ELECTRONICS</div><div class="glow-dot"></div></div>
+</section>
+<section class="trust-strip"><span> MOBILE REPAIR</span><b>✦</b><span> COMPUTER SUPPORT</span><b>✦</b><span> SOFTWARE</span><b>✦</b><span> SOLAR SOLUTIONS</span></section>
+<section class="section services-section" id="services"><div class="section-heading"><div><div class="eyebrow">WHAT WE DO</div><h2 data-i18n="servicesTitle">Services built around <em>your needs.</em></h2></div><p data-i18n="servicesIntro">Explore our technology and repair services. Contact us to ask about a specific device or service.</p></div>
+  <div class="search-wrap"><span>⌕</span><input id="serviceSearch" type="search" placeholder="Search services..." data-i18n-placeholder="searchPlaceholder"><kbd>⌘ K</kbd></div>
+  <div class="service-grid" id="serviceGrid">
+    <article class="service-card"><div class="service-icon">▣</div><span class="card-number">01 / DEVICES</span><h3 data-i18n="mobileTitle">Mobile services</h3><p data-i18n="mobileDesc">Mobile phone troubleshooting, maintenance, setup and software support.</p><a href="#contact" class="text-link" data-i18n="askService">Ask about service ↗</a></article>
+    <article class="service-card"><div class="service-icon">⌘</div><span class="card-number">02 / COMPUTING</span><h3 data-i18n="computerTitle">Computer services</h3><p data-i18n="computerDesc">Computer diagnostics, system installation, updates and maintenance.</p><a href="#contact" class="text-link" data-i18n="askService">Ask about service ↗</a></article>
+    <article class="service-card"><div class="service-icon">◈</div><span class="card-number">03 / SOFTWARE</span><h3 data-i18n="softwareTitle">Software support</h3><p data-i18n="softwareDesc">App and system setup, troubleshooting, updates and technical guidance.</p><a href="#contact" class="text-link" data-i18n="askService">Ask about service ↗</a></article>
+    <article class="service-card"><div class="service-icon">ϟ</div><span class="card-number">04 / ENERGY</span><h3 data-i18n="solarTitle">Solar & battery</h3><p data-i18n="solarDesc">Solar equipment guidance, battery checks and related electronics support.</p><a href="#contact" class="text-link" data-i18n="askService">Ask about service ↗</a></article>
+    <article class="service-card"><div class="service-icon">⌁</div><span class="card-number">05 / ELECTRONICS</span><h3 data-i18n="electronicsTitle">Electronics repair</h3><p data-i18n="electronicsDesc">General electronics troubleshooting, wiring checks and repair services.</p><a href="#contact" class="text-link" data-i18n="askService">Ask about service ↗</a></article>
+    <article class="service-card"><div class="service-icon">◎</div><span class="card-number">06 / DIGITAL</span><h3 data-i18n="digitalTitle">Digital assistance</h3><p data-i18n="digitalDesc">Help with device settings, accounts, connectivity and everyday digital tools.</p><a href="#contact" class="text-link" data-i18n="askService">Ask about service ↗</a></article>
+  </div><p class="empty-state" id="emptyState" hidden>No matching services found.</p>
+</section>
+<section class="about-section section" id="about"><div class="about-visual"><div class="about-frame"><span class="frame-label">REEDII / ELECTROTECH</span><div class="big-symbol">R<span>E</span></div><div class="frame-caption">TECHNOLOGY • SERVICE • TRUST</div></div></div><div class="about-copy"><div class="eyebrow">ABOUT REEDII</div><h2 data-i18n="aboutTitle">Local service.<br><em>Technology focus.</em></h2><p data-i18n="aboutText">Reedii ElectroTech provides electronics, mobile, computer and software-related services. Our goal is to make technology easier to use through helpful service and practical support.</p><div class="about-points"><div><b>01</b><span data-i18n="local">Based in Nageellee Manya</span></div><div><b>02</b><span data-i18n="multi">Afaan Oromoo & English</span></div><div><b>03</b><span data-i18n="direct">Direct customer communication</span></div></div></div></section>
+<section class="contact-section section" id="contact"><div class="contact-copy"><div class="eyebrow">LET'S CONNECT</div><h2 data-i18n="contactTitle">Need a hand with <em>technology?</em></h2><p data-i18n="contactText">Send us a message about your device, question or service request.</p><div class="contact-detail"><span>⌖</span><div><small data-i18n="location">LOCATION</small><b>Nageellee Manya, Ethiopia</b></div></div><div class="contact-detail"><span>✉</span><div><small>EMAIL</small><b>reedielectrotach@gmail.com</b></div></div><div class="contact-detail"><span>↗</span><div><small>TELEGRAM</small><b>@Reediielectrotech</b></div></div></div>
+<form class="contact-form" id="contactForm"><label for="customerName" data-i18n="yourName">Your name</label><input id="customerName" required placeholder="Enter your name"><label for="customerMessage" data-i18n="yourMessage">Your message</label><textarea id="customerMessage" required rows="5" placeholder="How can we help?"></textarea><button class="button" type="submit" data-i18n="sendTelegram">Send via Telegram ↗</button><p class="form-note" data-i18n="telegramNote">Your message will open in Telegram for you to send.</p></form></section>
+<section class="assistant-section section"><div><div class="eyebrow">REEDII ASSISTANT</div><h2 data-i18n="assistantTitle">Have a quick <em>question?</em></h2><p data-i18n="assistantText">Use the assistant panel for general website guidance, or contact the team for service-specific help.</p></div><div class="assistant-box"><div class="assistant-head"><span class="online-dot"></span><b>Reedii Quick Help</b><small>LOCAL DEMO</small></div><div class="chat-log" id="chatLog"><div class="bot-msg">Hello! Welcome to Reedii ElectroTech. What service are you looking for?</div></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Type your question..." required><button aria-label="Send message">↑</button></form><p class="form-note">Demo assistant only. Connect a secure AI backend to enable live AI and web search.</p></div></section>
+</main>
+<footer><a class="brand" href="#home"><img class="brand-logo" src="reedii-logo.webp" alt="Reedii ElectroTech logo"><span><b>REEDII</b><small>ELECTROTECH</small></span></a><p>© <span id="year"></span> Reedii ElectroTech. <span data-i18n="rights">All rights reserved.</span></p><div class="footer-links"><a href="#services">Services</a><a href="#contact">Contact</a><a href="https://t.me/Reediielectrotech" target="_blank" rel="noopener">Telegram ↗</a><button id="shareButton">Share ↗</button></div></footer>
+<div class="toast" id="toast" role="status"></div><button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+<script src="app.js"></script>
+</body></html>

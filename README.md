@@ -1,44 +1,24 @@
-# Reedii ElectroTech - Telegram Website
+# Reedii ElectroTech Website
 
-Website kana keessatti customer ergaa, booking request, yaada fi komii erguu danda'a. Ergaan server irraa Telegram channel/group irratti darba.
+Responsive bilingual (English / Afaan Oromoo) website built with plain HTML, CSS and JavaScript.
 
-## 1. Telegram bot qopheessi
-1. Telegram keessatti `@BotFather` bani.
-2. `/newbot` barreessi, maqaa fi username bot keetiif kenni.
-3. BotFather irraa **bot token** argatta. Token kana nama biraatti hin kennin.
-4. Bot kee channel `@Reediielectrotech` irratti admin godhi, permission **Post Messages** kenni.
-5. Yoo group fayyadamte, bot sana group keessa galchi. Chat ID sirrii `.env` keessatti kaa'i.
+## Files
+- `index.html` - website structure and content
+- `style.css` - responsive desktop, tablet and mobile design
+- `app.js` - language switch, service search, theme toggle, Telegram contact, share and quick-help demo
 
-> Channel username kee `@Reediielectrotech` dha. Channel irratti bot ergaa maxxansuuf admin ta'uu qaba. Token malee website ergaa Telegram erguu hin danda'u.
+## Run locally
+Open `index.html` in a browser.
 
-## 2. Website jalqabi
-Node.js 18+ install godhi. Folder kana terminal keessatti bani, achiis:
+## Publish with GitHub Pages
+1. Extract the ZIP.
+2. Upload `index.html`, `style.css`, `app.js` and this README to the root of your GitHub repository.
+3. In GitHub, open **Settings → Pages**.
+4. Select **Deploy from a branch**, choose your main branch and `/ (root)`, then save.
 
-```bash
-npm install
-```
-
-`.env.example` copy godhi, maqaa isaa `.env` godhi. Token kee keessa kaa'i:
-
-```env
-TELEGRAM_BOT_TOKEN=BOT_TOKEN_KEE
-TELEGRAM_CHAT_ID=@Reediielectrotech
-PORT=3000
-```
-
-Achiin booda:
-
-```bash
-npm start
-```
-
-Browser keessatti `http://localhost:3000` bani.
-
-## 3. Internet irratti maxxansi
-Server Node.js deeggaru irratti deploy godhi (Render, Railway, VPS, kkf). Environment variables `TELEGRAM_BOT_TOKEN` fi `TELEGRAM_CHAT_ID` dashboard hosting keessatti kaa'i.
-
-## Nageenya
-- `.env` ykn bot token website frontend keessatti hin kaa'in.
-- `.env` GitHub irratti hin upload godhin.
-- Website public taanaan HTTPS fayyadami.
-- Kun starter project dha; domain fi hosting mataa keetii irratti deploy gochuun barbaachisa.
+## Important setup notes
+- Telegram contact opens a Telegram chat link. The customer chooses and sends the message.
+- The included quick-help panel is a local demo, not a live AI service.
+- To enable real AI and web search, create a secure backend (for example Firebase Cloud Functions) and connect it to a provider API. Do not put private API keys in `app.js` or any browser code.
+- Firebase authentication, database, push notifications and customer-account storage require project credentials and security rules; they are not falsely presented as active in this static starter.
+- Update the displayed email or contact details in `index.html` if they change.

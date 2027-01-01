@@ -1,48 +1,20 @@
-const form = document.getElementById("contactForm");
-const statusBox = document.getElementById("status");
-const sendBtn = document.getElementById("sendBtn");
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  statusBox.textContent = "";
-  statusBox.className = "status";
-  sendBtn.disabled = true;
-  sendBtn.textContent = "Ergaa ergaa jira...";
-
-  const payload = Object.fromEntries(new FormData(form).entries());
-  try {
-    const response = await fetch("/api/message", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    const result = await response.json();
-    if (!response.ok || !result.ok) throw new Error(result.error || "Ergaan hin ergamne.");
-    statusBox.textContent = result.message;
-    statusBox.classList.add("success");
-    form.reset();
-  } catch (error) {
-    statusBox.textContent = error.message || "Network error. Irra deebi'i.";
-    statusBox.classList.add("error");
-  } finally {
-    sendBtn.disabled = false;
-    sendBtn.innerHTML = 'Ergaa Telegram irratti ergi <span>➜</span>';
-  }
-});
-
-document.getElementById("shareBtn").addEventListener("click", async () => {
-  const shareData = { title: "Reedii ElectroTech", text: "Reedii ElectroTech - Tajaajila suphaa elektirooniksii.", url: location.href };
-  try {
-    if (navigator.share) await navigator.share(shareData);
-    else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(location.href);
-      alert("Website link copy ta'eera.");
-    } else {
-      prompt("Website link kana copy godhi:", location.href);
-    }
-  } catch (e) {
-    if (e.name !== "AbortError") alert("Share gochuun hin danda'amne.");
-  }
-});
+const $=s=>document.querySelector(s);
+const translations={
+en:{navHome:"Home",navServices:"Services",navAbout:"About",navContact:"Contact",eyebrow:"YOUR TRUSTED TECHNOLOGY PARTNER",heroTitle:'Technology made <em>simple.</em><br>Repairs made reliable.',heroText:"Electronics, mobile and computer repair, software support and solar solutions in one place.",explore:"Explore services",contactUs:"Contact us",quality:"Quality service",support:"Customer support",solutions:"Practical solutions",servicesTitle:'Services built around <em>your needs.</em>',servicesIntro:"Explore our technology and repair services. Contact us to ask about a specific device or service.",searchPlaceholder:"Search services...",mobileTitle:"Mobile services",mobileDesc:"Mobile phone troubleshooting, maintenance, setup and software support.",computerTitle:"Computer services",computerDesc:"Computer diagnostics, system installation, updates and maintenance.",softwareTitle:"Software support",softwareDesc:"App and system setup, troubleshooting, updates and technical guidance.",solarTitle:"Solar & battery",solarDesc:"Solar equipment guidance, battery checks and related electronics support.",electronicsTitle:"Electronics repair",electronicsDesc:"General electronics troubleshooting, wiring checks and repair services.",digitalTitle:"Digital assistance",digitalDesc:"Help with device settings, accounts, connectivity and everyday digital tools.",askService:"Ask about service ↗",aboutTitle:'Local service.<br><em>Technology focus.</em>',aboutText:"Reedii ElectroTech provides electronics, mobile, computer and software-related services. Our goal is to make technology easier to use through helpful service and practical support.",local:"Based in Nageellee Manya",multi:"Afaan Oromoo & English",direct:"Direct customer communication",contactTitle:'Need a hand with <em>technology?</em>',contactText:"Send us a message about your device, question or service request.",location:"LOCATION",yourName:"Your name",yourMessage:"Your message",sendTelegram:"Send via Telegram ↗",telegramNote:"Your message will open in Telegram for you to send.",assistantTitle:'Have a quick <em>question?</em>',assistantText:"Use the assistant panel for general website guidance, or contact the team for service-specific help.",rights:"All rights reserved."},
+om:{navHome:"Mana",navServices:"Tajaajila",navAbout:"Waa'ee Keenya",navContact:"Nu Quunnamaa",eyebrow:"HIRIYAA TEKNOOLOJII AMANAMAA",heroTitle:'Teknoolojiin <em>salphaa.</em><br>Suphaan amanamaa.',heroText:"Meeshaalee elektirooniksii, suphaa bilbilaa fi kompiitaraa, deeggarsa software fi solar bakka tokkootti.",explore:"Tajaajila ilaali",contactUs:"Nu quunnami",quality:"Tajaajila qulqullina qabu",support:"Deeggarsa maamilaa",solutions:"Furmaata hojii irra oolu",servicesTitle:'Tajaajila <em>fedhii keetiif.</em>',servicesIntro:"Tajaajila elektirooniksii fi suphaa keenya ilaali. Meeshaa kee irratti nu gaafadhu.",searchPlaceholder:"Tajaajila barbaadi...",mobileTitle:"Tajaajila bilbilaa",mobileDesc:"Qorannoo rakkoo bilbilaa, kunuunsa, qindeessuu fi deeggarsa software.",computerTitle:"Tajaajila kompiitaraa",computerDesc:"Qorannoo kompiitaraa, system install, update fi kunuunsa.",softwareTitle:"Deeggarsa software",softwareDesc:"App fi system qindeessuu, rakkoo furu, update fi gorsa teeknikaa.",solarTitle:"Solar fi battery",solarDesc:"Gorsa meeshaalee solar, qorannoo battery fi deeggarsa elektirooniksii.",electronicsTitle:"Suphaa elektirooniksii",electronicsDesc:"Qorannoo rakkoo elektirooniksii, wiring fi tajaajila suphaa.",digitalTitle:"Deeggarsa dijitaalaa",digitalDesc:"Qindaa'ina meeshaa, account, network fi meeshaalee dijitaalaa irratti gargaarsa.",askService:"Tajaajila gaafadhu ↗",aboutTitle:'Tajaajila naannoo.<br><em>Teknoolojii irratti xiyyeeffata.</em>',aboutText:"Reedii ElectroTech tajaajila elektirooniksii, bilbilaa, kompiitaraa fi software kenna. Kaayyoon keenya teknoolojii salphaa fi fayyadamaa gochuudha.",local:"Nageellee Manya keessatti",multi:"Afaan Oromoo fi English",direct:"Maamilaa waliin kallattiin",contactTitle:'Gargaarsa <em>teknoolojii</em> barbaaddaa?',contactText:"Waa'ee meeshaa, gaaffii ykn tajaajila barbaaddu ergaa nuuf ergi.",location:"TEESSOO",yourName:"Maqaa kee",yourMessage:"Ergaa kee",sendTelegram:"Telegram irratti ergi ↗",telegramNote:"Ergaan kee Telegram irratti banama; achitti erguu dandeessa.",assistantTitle:'Gaaffii <em>qabdaa?</em>',assistantText:"Gorsa website argachuuf assistant fayyadami; tajaajila addaa irratti ammoo garee keenya quunnami.",rights:"Mirgi hundi eegama."}
+};
+function showToast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+$("#year").textContent=new Date().getFullYear();
+$("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
+$("#mainNav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
+$("#themeToggle").addEventListener("click",()=>{document.body.classList.toggle("light");localStorage.setItem("reedii-theme",document.body.classList.contains("light")?"light":"dark")});
+if(localStorage.getItem("reedii-theme")==="light")document.body.classList.add("light");
+$("#language").addEventListener("change",e=>{const dict=translations[e.target.value];document.querySelectorAll("[data-i18n]").forEach(el=>{const v=dict[el.dataset.i18n];if(v)el.innerHTML=v});document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const v=dict[el.dataset.i18nPlaceholder];if(v)el.placeholder=v});document.documentElement.lang=e.target.value==="om"?"om":"en"});
+$("#serviceSearch").addEventListener("input",e=>{const q=e.target.value.toLowerCase();let count=0;document.querySelectorAll(".service-card").forEach(card=>{const match=card.innerText.toLowerCase().includes(q);card.hidden=!match;if(match)count++});$("#emptyState").hidden=count>0});
+$("#contactForm").addEventListener("submit",e=>{e.preventDefault();const name=$("#customerName").value.trim(),message=$("#customerMessage").value.trim();const text=`Hello Reedii ElectroTech. My name is ${name}. ${message}`;window.open("https://t.me/Reediielectrotech?text="+encodeURIComponent(text),"_blank","noopener");});
+$("#chatForm").addEventListener("submit",e=>{e.preventDefault();const input=$("#chatInput"),q=input.value.trim();if(!q)return;addChat(q,"user-msg");input.value="";const lower=q.toLowerCase();let answer="Thanks for your question. Please send the device model and details to our Telegram team so they can help.";if(/mobile|phone|bilbila/.test(lower))answer="We offer mobile troubleshooting, maintenance and software support. Tell our team your phone model and issue.";else if(/computer|laptop|kompiitara/.test(lower))answer="We can help with computer diagnostics, system setup, updates and maintenance. Share your computer model with our team.";else if(/solar|battery|batterii/.test(lower))answer="We provide solar and battery-related guidance. Contact our team with the equipment details.";else if(/location|where|eessa|teessoo/.test(lower))answer="Reedii ElectroTech is based in Nageellee Manya, Ethiopia.";setTimeout(()=>addChat(answer,"bot-msg"),350)});
+function addChat(text,cls){const el=document.createElement("div");el.className=cls;el.textContent=text;$("#chatLog").append(el);$("#chatLog").scrollTop=$("#chatLog").scrollHeight}
+$("#shareButton").addEventListener("click",async()=>{const data={title:"Reedii ElectroTech",text:"Electronics, mobile and computer services.",url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);showToast("Website link copied")}}catch(e){}});
+$("#backTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+window.addEventListener("scroll",()=>$("#backTop").classList.toggle("visible",scrollY>450));
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#serviceSearch").focus()}});
